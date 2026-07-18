@@ -1,0 +1,170 @@
+# ===========================
+# Rust
+# ===========================
+[[language]]
+name = "rust"
+auto-format = true
+formatter = { command = "rustfmt" }
+language-servers = ["rust-analyzer"]
+
+# ===========================
+# JavaScript
+# ===========================
+[[language]]
+name = "javascript"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+language-servers = ["typescript-language-server"]
+
+# ===========================
+# TypeScript
+# ===========================
+[[language]]
+name = "typescript"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+language-servers = ["typescript-language-server"]
+
+# ===========================
+# JSX
+# ===========================
+[[language]]
+name = "jsx"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+language-servers = ["typescript-language-server"]
+
+# ===========================
+# TSX
+# ===========================
+[[language]]
+name = "tsx"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+language-servers = ["typescript-language-server"]
+
+# ===========================
+# HTML
+# ===========================
+[[language]]
+name = "html"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "html"] }
+language-servers = ["vscode-html-language-server"]
+
+# ===========================
+# CSS
+# ===========================
+[[language]]
+name = "css"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "css"] }
+language-servers = ["vscode-css-language-server"]
+
+# ===========================
+# JSON
+# ===========================
+[[language]]
+name = "json"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "json"] }
+language-servers = ["vscode-json-language-server"]
+
+# ===========================
+# YAML
+# ===========================
+[[language]]
+name = "yaml"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "yaml"] }
+language-servers = ["yaml-language-server"]
+
+# ===========================
+# TOML
+# ===========================
+[[language]]
+name = "toml"
+auto-format = true
+formatter = { command = "taplo", args = ["fmt", "-"] }
+language-servers = ["taplo"]
+
+# ===========================
+# Python
+# ===========================
+[[language]]
+name = "python"
+auto-format = true
+formatter = { command = "ruff", args = ["format", "-"] }
+language-servers = ["ruff", "pyright"]
+
+# ===========================
+# Markdown
+# ===========================
+[[language]]
+name = "markdown"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
+
+# ===========================
+# Bash
+# ===========================
+[[language]]
+name = "bash"
+auto-format = true
+formatter = { command = "shfmt", args = ["-i", "4"] }
+language-servers = ["bash-language-server"]
+
+# ===========================
+# C
+# ===========================
+[[language]]
+name = "c"
+auto-format = true
+formatter = { command = "clang-format" }
+language-servers = ["clangd"]
+
+# ===========================
+# C++
+# ===========================
+[[language]]
+name = "cpp"
+auto-format = true
+formatter = { command = "clang-format" }
+language-servers = ["clangd"]
+
+# ===========================
+# Go
+# ===========================
+[[language]]
+name = "go"
+auto-format = true
+formatter = { command = "gofmt" }
+language-servers = ["gopls"]
+
+# ===========================
+# Lua
+# ===========================
+[[language]]
+name = "lua"
+auto-format = true
+formatter = { command = "stylua", args = ["-"] }
+language-servers = ["lua-language-server"]
+
+# ===========================
+# Dockerfile
+# ===========================
+[[language]]
+name = "dockerfile"
+language-servers = ["docker-langserver"]
+
+# ===========================
+# Git Commit
+# ===========================
+[[language]]
+name = "git-commit"
+
+# ===========================
+# Makefile
+# ===========================
+[[language]]
+name = "make"

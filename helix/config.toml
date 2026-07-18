@@ -1,0 +1,34 @@
+theme = "tokyonight_moon"
+
+[editor]
+line-number = "relative"
+cursorline = true
+auto-format = true
+true-color = true
+idle-timeout = 0
+rulers = [80]
+completion-replace = true
+popup-border = "all"
+
+[editor.auto-save]
+focus-lost = true
+
+[editor.indent-guides]
+render = true
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+other-lines = "warning"
+
+[editor.cursor-shape]
+insert = "bar"
+
+[editor.file-picker]
+hidden = false
+
+
+
+
+# Dont understand what i really does so i dont need it
+[editor.smart-tab]
+enable = false
