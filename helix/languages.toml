@@ -1,170 +1,176 @@
-# ===========================
-# Rust
-# ===========================
-[[language]]
-name = "rust"
-auto-format = true
-formatter = { command = "rustfmt" }
-language-servers = ["rust-analyzer"]
+# ===========================================================================
+# Language servers
+# ===========================================================================
 
-# ===========================
-# JavaScript
-# ===========================
-[[language]]
-name = "javascript"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "babel"] }
-language-servers = ["typescript-language-server"]
+[language-server.basedpyright]
+command = "basedpyright-langserver"
+args = ["--stdio"]
 
-# ===========================
-# TypeScript
-# ===========================
-[[language]]
-name = "typescript"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "typescript"] }
-language-servers = ["typescript-language-server"]
+[language-server.basedpyright.config.basedpyright.analysis]
+typeCheckingMode = "standard"
+autoSearchPaths = true
+useLibraryCodeForTypes = true
+autoImportCompletions = true
+diagnosticMode = "openFilesOnly"
 
-# ===========================
-# JSX
-# ===========================
-[[language]]
-name = "jsx"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "babel"] }
-language-servers = ["typescript-language-server"]
+[language-server.ruff]
+command = "ruff"
+args = ["server"]
 
-# ===========================
-# TSX
-# ===========================
-[[language]]
-name = "tsx"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "typescript"] }
-language-servers = ["typescript-language-server"]
+# Django template language server (pip: django-template-lsp, binary: djlsp).
+# Set your settings module per project in <project>/.helix/languages.toml, e.g.:
+#   [language-server.djlsp.config]
+#   django_settings_module = "config.settings"
+[language-server.djlsp]
+command = "djlsp"
 
-# ===========================
-# HTML
-# ===========================
-[[language]]
-name = "html"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "html"] }
-language-servers = ["vscode-html-language-server"]
+[language-server.emmet-lsp]
+command = "emmet-language-server"
+args = ["--stdio"]
 
-# ===========================
-# CSS
-# ===========================
-[[language]]
-name = "css"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "css"] }
-language-servers = ["vscode-css-language-server"]
+[language-server.vscode-html-language-server]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+config = { provideFormatter = true }
 
-# ===========================
-# JSON
-# ===========================
-[[language]]
-name = "json"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "json"] }
-language-servers = ["vscode-json-language-server"]
+[language-server.vscode-css-language-server]
+command = "vscode-css-language-server"
+args = ["--stdio"]
+config = { provideFormatter = true }
 
-# ===========================
-# YAML
-# ===========================
-[[language]]
-name = "yaml"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "yaml"] }
-language-servers = ["yaml-language-server"]
+[language-server.vscode-json-language-server]
+command = "vscode-json-language-server"
+args = ["--stdio"]
+config = { provideFormatter = true }
 
-# ===========================
-# TOML
-# ===========================
-[[language]]
-name = "toml"
-auto-format = true
-formatter = { command = "taplo", args = ["fmt", "-"] }
-language-servers = ["taplo"]
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
 
-# ===========================
-# Python
-# ===========================
+[language-server.yaml-language-server]
+command = "yaml-language-server"
+args = ["--stdio"]
+
+[language-server.bash-language-server]
+command = "bash-language-server"
+args = ["start"]
+
+[language-server.docker-langserver]
+command = "docker-langserver"
+args = ["--stdio"]
+
+[language-server.marksman]
+command = "marksman"
+args = ["server"]
+
+# ===========================================================================
+# Languages
+# ===========================================================================
+
+# ---- Python ---------------------------------------------------------------
+# On save: sort imports (ruff "I" rules) then format (ruff format).
+# Type checking + completion: basedpyright. Linting: ruff.
 [[language]]
 name = "python"
+scope = "source.python"
+roots = ["pyproject.toml", "manage.py", "setup.py", "requirements.txt", ".git"]
+language-servers = ["basedpyright", "ruff"]
 auto-format = true
-formatter = { command = "ruff", args = ["format", "-"] }
-language-servers = ["ruff", "pyright"]
+indent = { tab-width = 4, unit = "    " }
+comment-token = "#"
+formatter = { command = "sh", args = [
+  "-c",
+  "ruff check --quiet --select I --fix-only --stdin-filename file.py - | ruff format --quiet --stdin-filename file.py -"
+] }
 
-# ===========================
-# Markdown
-# ===========================
+[language.debugger]
+name = "debugpy"
+transport = "stdio"
+command = "python3"
+args = ["-m", "debugpy.adapter"]
+
+[[language.debugger.templates]]
+name = "Run current file"
+request = "launch"
+completion = [{ name = "entrypoint", completion = "filename", default = "." }]
+args = { mode = "debug", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "Django runserver"
+request = "launch"
+args = { program = "manage.py", args = ["runserver", "--noreload"], django = true, console = "integratedTerminal" }
+
+[[language.debugger.templates]]
+name = "Django test"
+request = "launch"
+args = { program = "manage.py", args = ["test"], django = true, console = "integratedTerminal" }
+
+[[language.debugger.templates]]
+name = "Attach (port 5678)"
+request = "attach"
+args = { connect = { host = "127.0.0.1", port = 5678 } }
+
+# ---- Django templates -----------------------------------------------------
+# Files under any templates/ directory are treated as Django templates.
+# Highlighting is inherited from html (queries are installed by setup.sh).
+[[language]]
+name = "django-html"
+scope = "text.html.django"
+injection-regex = "django-html"
+file-types = [{ glob = "**/templates/**/*.html" }, { glob = "**/templates/**/*.txt" }]
+roots = ["manage.py", "pyproject.toml", ".git"]
+language-servers = ["djlsp", "vscode-html-language-server", "emmet-lsp"]
+grammar = "html"
+indent = { tab-width = 2, unit = "  " }
+block-comment-tokens = { start = "{#", end = "#}" }
+auto-format = false
+formatter = { command = "djlint", args = ["--reformat", "--profile=django", "-"] }
+
+[[language]]
+name = "html"
+language-servers = ["vscode-html-language-server", "emmet-lsp"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "html"] }
+
+[[language]]
+name = "css"
+language-servers = ["vscode-css-language-server", "emmet-lsp"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "css"] }
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "json"
+language-servers = ["vscode-json-language-server"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+[[language]]
+name = "yaml"
+language-servers = ["yaml-language-server"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "yaml"] }
+
 [[language]]
 name = "markdown"
-auto-format = true
-formatter = { command = "prettier", args = ["--parser", "markdown"] }
+language-servers = ["marksman"]
+auto-format = false
 
-# ===========================
-# Bash
-# ===========================
 [[language]]
 name = "bash"
-auto-format = true
-formatter = { command = "shfmt", args = ["-i", "4"] }
 language-servers = ["bash-language-server"]
 
-# ===========================
-# C
-# ===========================
-[[language]]
-name = "c"
-auto-format = true
-formatter = { command = "clang-format" }
-language-servers = ["clangd"]
-
-# ===========================
-# C++
-# ===========================
-[[language]]
-name = "cpp"
-auto-format = true
-formatter = { command = "clang-format" }
-language-servers = ["clangd"]
-
-# ===========================
-# Go
-# ===========================
-[[language]]
-name = "go"
-auto-format = true
-formatter = { command = "gofmt" }
-language-servers = ["gopls"]
-
-# ===========================
-# Lua
-# ===========================
-[[language]]
-name = "lua"
-auto-format = true
-formatter = { command = "stylua", args = ["-"] }
-language-servers = ["lua-language-server"]
-
-# ===========================
-# Dockerfile
-# ===========================
 [[language]]
 name = "dockerfile"
 language-servers = ["docker-langserver"]
-
-# ===========================
-# Git Commit
-# ===========================
-[[language]]
-name = "git-commit"
-
-# ===========================
-# Makefile
-# ===========================
-[[language]]
-name = "make"
