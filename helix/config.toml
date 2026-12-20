@@ -1,34 +1,109 @@
-theme = "tokyonight_moon"
+theme = "catppuccin_mocha"
 
 [editor]
 line-number = "relative"
 cursorline = true
-auto-format = true
+color-modes = true
 true-color = true
-idle-timeout = 0
-rulers = [80]
-completion-replace = true
+mouse = true
+scrolloff = 8
+bufferline = "multiple"
+rulers = [88]
+auto-format = true
+completion-trigger-len = 1
+idle-timeout = 50
+auto-info = true
 popup-border = "all"
+trim-trailing-whitespace = true
+insert-final-newline = true
+shell = ["bash", "-c"]
 
+# Save when the terminal loses focus (format-on-save still runs)
 [editor.auto-save]
 focus-lost = true
 
-[editor.indent-guides]
-render = true
-
-[editor.inline-diagnostics]
-cursor-line = "hint"
-other-lines = "warning"
-
 [editor.cursor-shape]
 insert = "bar"
+normal = "block"
+select = "underline"
 
 [editor.file-picker]
-hidden = false
+hidden = false          # show dotfiles (.env, .github, ...)
+git-ignore = true       # but still respect .gitignore (.venv, node_modules, __pycache__)
 
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "read-only-indicator", "file-modification-indicator"]
+center = []
+right = ["diagnostics", "selections", "position", "file-encoding", "file-type", "version-control"]
 
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
+display-signature-help-docs = true
+auto-signature-help = true
+snippets = true
 
+[editor.inline-diagnostics]
+cursor-line = "warning"
+other-lines = "error"
 
-# Dont understand what i really does so i dont need it
-[editor.smart-tab]
+[editor.indent-guides]
+render = true
+character = "▏"
+skip-levels = 1
+
+[editor.soft-wrap]
 enable = false
+
+[editor.search]
+smart-case = true
+wrap-around = true
+
+[editor.gutters]
+layout = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
+
+# ---------------------------------------------------------------------------
+# Keys
+# ---------------------------------------------------------------------------
+[keys.normal]
+C-s = ":w"
+C-p = "file_picker"
+C-b = "buffer_picker"
+"A-," = ":buffer-previous"
+"A-." = ":buffer-next"
+"A-w" = ":buffer-close"
+# Move current line up/down
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+# Git UI in a floating zellij pane (run helix inside zellij)
+C-g = ":sh zellij run -f -c -- lazygit"
+# Quick "go to" helpers (all built in, just easier to reach)
+"0" = "goto_line_start"
+"$" = "goto_line_end"
+# Space menu additions
+[keys.normal.space]
+w = ":w"                       # space w = save (window menu is still on C-w)
+q = ":quit"
+x = ":buffer-close"
+# Format + organize imports on demand
+"=" = ":format"
+
+# Space m = Django / Python commands (each opens a zellij pane next to the editor)
+[keys.normal.space.m]
+r = ":sh zellij run -d right -n runserver -- python manage.py runserver"
+t = ":sh zellij run -d down -n tests -- pytest -x -q"
+T = ":sh zellij run -d down -n tests -- python manage.py test"
+m = ":sh zellij run -d down -n makemigrations -- python manage.py makemigrations"
+M = ":sh zellij run -d down -n migrate -- python manage.py migrate"
+s = ":sh zellij run -f -c -- python manage.py shell"
+c = ":sh zellij run -d down -n check -- python manage.py check"
+l = ":sh zellij run -d down -n ruff -- ruff check ."
+g = ":sh zellij run -f -c -- lazygit"
+
+[keys.insert]
+j = { k = "normal_mode" }       # jk to leave insert mode
+C-s = ["normal_mode", ":w"]
+
+[keys.select]
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
